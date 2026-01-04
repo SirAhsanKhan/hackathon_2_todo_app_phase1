@@ -1,55 +1,50 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!--
+Sync Impact Report:
+- Version change: Initial Template -> 1.0.0
+- Added Principles: Python Native & Modern Tooling, Spec-Driven Development, CLI First, Test-Driven & Verifiable, Simplicity & Modularity
+- Templates requiring updates:
+  - .specify/templates/plan-template.md: ✅ Checked (Compatible)
+  - .specify/templates/spec-template.md: ✅ Checked (Compatible)
+  - .specify/templates/tasks-template.md: ✅ Checked (Compatible)
+-->
+# Todo App Console Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Python Native & Modern Tooling
+The project is built using the Python ecosystem, specifically utilizing `uv` for fast, reliable dependency and environment management. Code MUST adhere to PEP 8 style guidelines. All dependencies must be explicitly defined in `pyproject.toml`.
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### II. Spec-Driven Development (SDD)
+All features and changes MUST start with a specification. The `specs/` directory is the single source of truth. No code is written without a corresponding approved plan and task list derived from a spec.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### III. CLI First
+The primary interface is the command line. The application MUST support standard streams (stdin, stdout, stderr) for piping and automation. Output should be human-readable by default but support machine-readable formats (like JSON) where appropriate.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### IV. Test-Driven & Verifiable
+Testing is non-negotiable. Tests SHOULD be written before implementation (Red-Green-Refactor). Every feature MUST have associated unit and/or integration tests. `pytest` is the standard testing framework.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### V. Simplicity & Modularity
+Code should be modular, separating concerns such as storage, logic, and presentation. Follow YAGNI (You Ain't Gonna Need It) - do not over-engineer. The architecture should support future extensions (like a web UI) without rewriting core logic.
 
-### [PRINCIPLE_6_NAME]
+## Technical Constraints
 
+### Technology Stack
+- **Language**: Python 3.12+
+- **Package Manager**: `uv`
+- **Testing**: `pytest`
+- **Linting/Formatting**: `ruff` (recommended)
 
-[PRINCIPLE__DESCRIPTION]
+## Development Workflow
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
-
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
-
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
-
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+### Process
+1.  **Spec**: Define the feature in `specs/<feature>/spec.md`.
+2.  **Plan**: Create an implementation plan in `specs/<feature>/plan.md`.
+3.  **Tasks**: Break down into atomic tasks in `specs/<feature>/tasks.md`.
+4.  **Implement**: Write code and tests.
+5.  **Verify**: Run tests and linters.
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+This Constitution supersedes all other technical practices. Amendments require a documented reasoning and a version bump. All Pull Requests must verify compliance with these principles.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Version**: 1.0.0 | **Ratified**: 2026-01-04 | **Last Amended**: 2026-01-04
